@@ -1,0 +1,26 @@
+{
+  "name": "primertaller",
+  "version": "1.0.0",
+  "description": "API REST para gestionar la colección de juegos de mesa",
+  "homepage": "https://github.com/saradejesu/primertaller#readme",
+  "bugs": {
+    "url": "https://github.com/saradejesu/primertaller/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saradejesu/primertaller.git"
+  },
+  "license": "ISC",
+  "author": "Sara Rojas",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "helmet": "^8.1.0",
+    "morgan": "^1.10.1"
+  }
+}
