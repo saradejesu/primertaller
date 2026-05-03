@@ -1,38 +1,61 @@
+const gamesService = {};
+
 let games = [];
-let nextId = 1;
+let counterID = 1;
 
-const getAll = () => games;
-
-const getById = (id) => games.find(j => j.id === id);
-
-const searchByName = (name) =>
-  games.filter(j => j.name.toLowerCase().includes(name.toLowerCase()));
-
-const create = (data) => {
-  const newGame = { id: nextId++, ...data };
-  games.push(newGame);
-  return newGame;
+gamesService.getGames = (statusFilter) => {
+    if (statusFilter) {
+        let filteredGames = [];
+        for (let game of games) {
+            if (game.status.toLowerCase() === statusFilter.toLowerCase()) {
+                filteredGames.push(game);
+            }
+        }
+        return filteredGames;
+    }
+    return games;
 };
 
-const update = (id, data) => {
-  const idx = games.findIndex(j => j.id === id);
-  if (idx === -1) return null;
-  games[idx] = { ...games[idx], ...data, id };
-  return games[idx];
+gamesService.getGame = (id) => {
+    for (let game of games) {
+        if (game.id == id) return game;
+    }
+    return null;
 };
 
-const remove = (id) => {
-  const idx = games.findIndex(j => j.id === id);
-  if (idx === -1) return false;
-  games.splice(idx, 1);
-  return true;
+gamesService.addGame = (name, minPlayers, maxPlayers, duration, acquisitionDate, status) => {
+    const newGame = {
+        id: counterID,
+        name: name,
+        minPlayers: minPlayers,
+        maxPlayers: maxPlayers,
+        duration: duration,
+        acquisitionDate: acquisitionDate,
+        status: status
+    };
+    counterID++;
+    games.push(newGame);
+    return newGame;
 };
 
-module.exports = {
-  getAll,
-  getById,
-  searchByName,
-  create,
-  update,
-  remove,
+gamesService.updateGame = (id, dataToUpdate) => {
+    for (let i = 0; i < games.length; i++) {
+        if (games[i].id == id) {
+            games[i] = { ...games[i], ...dataToUpdate, id: Number(id) };
+            return games[i];
+        }
+    }
+    return null;
 };
+
+gamesService.deleteGame = (id) => {
+    for (let i = 0; i < games.length; i++) {
+        if (games[i].id == id) {
+            games.splice(i, 1);
+            return true;
+        }
+    }
+    return false;
+};
+
+export default gamesService;

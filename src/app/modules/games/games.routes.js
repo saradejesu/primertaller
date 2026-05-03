@@ -1,11 +1,12 @@
-const express = require('express');
-const ctrl = require('./games.controller');
-const router = express.Router();
+import { Router } from 'express';
+import gamesController from './games.controller.js';
 
-router.get('/', ctrl.getGames);
-router.get('/:id', ctrl.getGameById);
-router.post('/', ctrl.createGame);
-router.put('/:id', ctrl.updateGame);
-router.delete('/:id', ctrl.deleteGame);
+const gamesRoutes = Router();
 
-module.exports = router;
+gamesRoutes.get("/", gamesController.getGames);
+gamesRoutes.get("/:idGame", gamesController.getGame);
+gamesRoutes.post("/", gamesController.addGame);
+gamesRoutes.put("/:idGame", gamesController.updateGame);
+gamesRoutes.delete("/:idGame", gamesController.deleteGame);
+
+export default gamesRoutes;
